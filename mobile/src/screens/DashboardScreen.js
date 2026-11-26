@@ -139,6 +139,7 @@ export default function DashboardScreen({ navigation, route }) {
         style: "destructive",
         onPress: async () => {
           await SecureStore.deleteItemAsync("token");
+          await SecureStore.deleteItemAsync("role");
           navigation.replace("Login");
         },
       },

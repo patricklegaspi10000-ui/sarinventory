@@ -27,15 +27,22 @@ export default function App() {
     (async () => {
       try {
         const token = await SecureStore.getItemAsync("token");
-        if (!token) {
+        const role = await SecureStore.getItemAsync("role");
+
+        // Only an owner with a saved session stays signed in
+        if (!token || role !== "owner") {
+          await SecureStore.deleteItemAsync("token");
+          await SecureStore.deleteItemAsync("role");
           setStart({ route: "Login" });
           return;
         }
+
         const res = await client.get("/auth/me");
-        setStart({ route: "Dashboard", user: res.data });
+        setStart({ route: "Dashboard", user: { ...res.data, role: "owner" } });
       } catch (err) {
         if (err.response && err.response.status === 401) {
           await SecureStore.deleteItemAsync("token");
+          await SecureStore.deleteItemAsync("role");
         }
         setStart({ route: "Login" });
       }
@@ -44,7 +51,14 @@ export default function App() {
 
   if (!start) {
     return (
-      <View style={{ flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: C.bg }}>
+      <View
+        style={{
+          flex: 1,
+          alignItems: "center",
+          justifyContent: "center",
+          backgroundColor: C.bg,
+        }}
+      >
         <ActivityIndicator size="large" color={C.green} />
       </View>
     );

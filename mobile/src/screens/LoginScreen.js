@@ -28,6 +28,7 @@ export default function LoginScreen({ navigation }) {
       setLoading(true);
       const res = await client.post("/auth/login", { username, password });
       await SecureStore.setItemAsync("token", res.data.token);
+      await SecureStore.setItemAsync("role", res.data.role);
       navigation.replace("Dashboard", { user: res.data });
     } catch (err) {
       if (err.response) setError(err.response.data.message);
