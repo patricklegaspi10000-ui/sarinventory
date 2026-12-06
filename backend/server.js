@@ -17,10 +17,12 @@ app.use("/api/v1/restocks", require("./src/routes/restockRoutes"));
 app.use("/api/v1/dashboard", require("./src/routes/dashboardRoutes"));
 app.use("/api/v1/reports", require("./src/routes/reportRoutes"));
 app.use("/api/v1/alerts", require("./src/routes/alertRoutes"));
+app.use("/api/v1/stock-history", require("./src/routes/stockRoutes"));
+app.use("/api/v1/analytics", require("./src/routes/analyticsRoutes"));
+
 connectDB()
-  .then(() =>
-    app.listen(process.env.PORT, () =>
-      console.log(`Server on port ${process.env.PORT}`)
-    )
-  )
+  .then(() => {
+    const PORT = process.env.PORT || 5000;
+    app.listen(PORT, "0.0.0.0", () => console.log(`Server on port ${PORT}`));
+  })
   .catch((err) => console.error(err));
