@@ -1,11 +1,11 @@
 import axios from "axios";
 import * as SecureStore from "expo-secure-store";
 
-const BASE_URL = "http://192.168.1.5:5000/api/v1";
+const BASE_URL = "https://sarinventory.onrender.com/api/v1";
 
 const client = axios.create({
   baseURL: BASE_URL,
-  timeout: 10000,
+  timeout: 60000,
 });
 
 // Send the saved login token with every request
