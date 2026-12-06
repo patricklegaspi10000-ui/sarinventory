@@ -17,6 +17,8 @@ import StaffScreen from "./src/screens/StaffScreen";
 import ScannerScreen from "./src/screens/ScannerScreen";
 import ReportsScreen from "./src/screens/ReportsScreen";
 import AlertsScreen from "./src/screens/AlertsScreen";
+import StockHistoryScreen from "./src/screens/StockHistoryScreen";
+import SalesAnalyticsScreen from "./src/screens/SalesAnalyticsScreen";
 
 const Stack = createNativeStackNavigator();
 
@@ -27,22 +29,15 @@ export default function App() {
     (async () => {
       try {
         const token = await SecureStore.getItemAsync("token");
-        const role = await SecureStore.getItemAsync("role");
-
-        // Only an owner with a saved session stays signed in
-        if (!token || role !== "owner") {
-          await SecureStore.deleteItemAsync("token");
-          await SecureStore.deleteItemAsync("role");
+        if (!token) {
           setStart({ route: "Login" });
           return;
         }
-
         const res = await client.get("/auth/me");
-        setStart({ route: "Dashboard", user: { ...res.data, role: "owner" } });
+        setStart({ route: "Dashboard", user: res.data });
       } catch (err) {
         if (err.response && err.response.status === 401) {
           await SecureStore.deleteItemAsync("token");
-          await SecureStore.deleteItemAsync("role");
         }
         setStart({ route: "Login" });
       }
@@ -51,14 +46,7 @@ export default function App() {
 
   if (!start) {
     return (
-      <View
-        style={{
-          flex: 1,
-          alignItems: "center",
-          justifyContent: "center",
-          backgroundColor: C.bg,
-        }}
-      >
+      <View style={{ flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: C.bg }}>
         <ActivityIndicator size="large" color={C.green} />
       </View>
     );
@@ -80,6 +68,8 @@ export default function App() {
         <Stack.Screen name="Sales" component={SalesScreen} />
         <Stack.Screen name="SalesHistory" component={SalesHistoryScreen} />
         <Stack.Screen name="Restock" component={RestockScreen} />
+        <Stack.Screen name="StockHistory" component={StockHistoryScreen} />
+        <Stack.Screen name="Analytics" component={SalesAnalyticsScreen} />
         <Stack.Screen name="Categories" component={CategoriesScreen} />
         <Stack.Screen name="Register" component={RegisterScreen} />
         <Stack.Screen name="Staff" component={StaffScreen} />

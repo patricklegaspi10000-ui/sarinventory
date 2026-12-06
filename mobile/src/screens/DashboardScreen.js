@@ -18,9 +18,11 @@ import LiveClock from "../components/LiveClock";
 
 const ACTIONS = [
   { label: "Products", hint: "View and edit items", screen: "Products", icon: "cube-outline" },
-  { label: "Restock", hint: "Add new stock", screen: "Restock", icon: "add-circle-outline" },
+  { label: "Restock", hint: "Receive new stock", screen: "Restock", icon: "add-circle-outline" },
+  { label: "Stock history", hint: "Received and sold", screen: "StockHistory", icon: "swap-vertical-outline" },
   { label: "Alerts", hint: "Low stock and expiry", screen: "Alerts", icon: "notifications-outline" },
   { label: "Sales history", hint: "Past sales and totals", screen: "SalesHistory", icon: "receipt-outline" },
+  { label: "Analytics", hint: "Best and least sold", screen: "Analytics", icon: "trending-up-outline", ownerOnly: true },
   { label: "Categories", hint: "Organize items", screen: "Categories", icon: "pricetags-outline" },
   { label: "Reports", hint: "Sales and stock summary", screen: "Reports", icon: "bar-chart-outline", ownerOnly: true },
   { label: "Staff", hint: "Helpers and code", screen: "Staff", icon: "people-outline", ownerOnly: true },
