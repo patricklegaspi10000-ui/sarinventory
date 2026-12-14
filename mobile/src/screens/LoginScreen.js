@@ -8,6 +8,7 @@ import {
   ActivityIndicator,
   ScrollView,
 } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 import * as SecureStore from "expo-secure-store";
 import client from "../api/client";
 import { C } from "../theme";
@@ -15,6 +16,7 @@ import { C } from "../theme";
 export default function LoginScreen({ navigation }) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -51,6 +53,7 @@ export default function LoginScreen({ navigation }) {
       <TextInput
         style={styles.input}
         placeholder="Enter username"
+        placeholderTextColor="#9CA3AF"
         autoCapitalize="none"
         autoCorrect={false}
         value={username}
@@ -58,13 +61,31 @@ export default function LoginScreen({ navigation }) {
       />
 
       <Text style={styles.label}>Password</Text>
-      <TextInput
-        style={styles.input}
-        placeholder="Enter password"
-        secureTextEntry
-        value={password}
-        onChangeText={setPassword}
-      />
+      <View style={styles.passwordBox}>
+        <TextInput
+          style={styles.passwordInput}
+          placeholder="Enter password"
+          placeholderTextColor="#9CA3AF"
+          secureTextEntry={!showPassword}
+          autoCapitalize="none"
+          autoCorrect={false}
+          value={password}
+          onChangeText={setPassword}
+          onSubmitEditing={handleLogin}
+          returnKeyType="done"
+        />
+        <TouchableOpacity
+          onPress={() => setShowPassword((s) => !s)}
+          style={styles.eye}
+          hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+        >
+          <Ionicons
+            name={showPassword ? "eye-off-outline" : "eye-outline"}
+            size={22}
+            color="#6B7280"
+          />
+        </TouchableOpacity>
+      </View>
 
       {!!error && <Text style={styles.error}>{error}</Text>}
 
@@ -75,6 +96,12 @@ export default function LoginScreen({ navigation }) {
           <Text style={styles.buttonText}>Login</Text>
         )}
       </TouchableOpacity>
+
+      {loading && (
+        <Text style={styles.wait}>
+          Connecting to the server. The first login can take up to a minute.
+        </Text>
+      )}
 
       <TouchableOpacity onPress={() => navigation.navigate("Register")}>
         <Text style={styles.link}>No account yet? Register</Text>
@@ -100,7 +127,24 @@ const styles = StyleSheet.create({
     padding: 14,
     marginBottom: 16,
     fontSize: 16,
+    color: "#111827",
   },
+  passwordBox: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: C.card,
+    borderWidth: 1,
+    borderColor: C.line,
+    borderRadius: 12,
+    marginBottom: 16,
+  },
+  passwordInput: {
+    flex: 1,
+    padding: 14,
+    fontSize: 16,
+    color: "#111827",
+  },
+  eye: { paddingHorizontal: 14 },
   error: {
     backgroundColor: C.redBg,
     color: C.red,
@@ -117,6 +161,7 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   buttonText: { color: "#fff", fontWeight: "700", fontSize: 16 },
+  wait: { color: C.muted, textAlign: "center", marginTop: 10, fontSize: 12 },
   link: { color: C.green, textAlign: "center", marginTop: 22, fontWeight: "600" },
   hint: { color: C.muted, textAlign: "center", marginTop: 12, fontSize: 13 },
 });

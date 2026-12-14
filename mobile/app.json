@@ -12,13 +12,13 @@
     "android": {
       "package": "com.sarinventory.app",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+        "backgroundColor": "#F2F2F0",
+        "foregroundImage": "./assets/android-icon-foreground.png"
       },
       "permissions": [
-        "android.permission.CAMERA",
+        "android.permission.CAMERA"
+      ],
+      "blockedPermissions": [
         "android.permission.RECORD_AUDIO"
       ]
     },
@@ -30,7 +30,16 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "SarInventory uses the camera to scan product barcodes and QR codes."
+          "cameraPermission": "SarInventory uses the camera to scan product barcodes and QR codes.",
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 288,
+          "backgroundColor": "#F2F0EA"
         }
       ]
     ],

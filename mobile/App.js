@@ -1,10 +1,9 @@
 import { useEffect, useState } from "react";
-import { ActivityIndicator, View } from "react-native";
 import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import * as SecureStore from "expo-secure-store";
+import * as SplashScreen from "expo-splash-screen";
 import client from "./src/api/client";
-import { C } from "./src/theme";
 import LoginScreen from "./src/screens/LoginScreen";
 import DashboardScreen from "./src/screens/DashboardScreen";
 import ProductsScreen from "./src/screens/ProductsScreen";
@@ -19,6 +18,9 @@ import ReportsScreen from "./src/screens/ReportsScreen";
 import AlertsScreen from "./src/screens/AlertsScreen";
 import StockHistoryScreen from "./src/screens/StockHistoryScreen";
 import SalesAnalyticsScreen from "./src/screens/SalesAnalyticsScreen";
+
+// Keep the SarInventory splash on screen until we say the app is ready
+SplashScreen.preventAutoHideAsync();
 
 const Stack = createNativeStackNavigator();
 
@@ -44,16 +46,11 @@ export default function App() {
     })();
   }, []);
 
-  if (!start) {
-    return (
-      <View style={{ flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: C.bg }}>
-        <ActivityIndicator size="large" color={C.green} />
-      </View>
-    );
-  }
+  // The splash is still showing, so render nothing until the check is done
+  if (!start) return null;
 
   return (
-    <NavigationContainer>
+    <NavigationContainer onReady={() => SplashScreen.hideAsync()}>
       <Stack.Navigator
         initialRouteName={start.route}
         screenOptions={{ headerShown: false }}

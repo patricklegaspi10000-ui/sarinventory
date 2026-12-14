@@ -8,6 +8,7 @@ import {
   StyleSheet,
   ActivityIndicator,
 } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 import * as SecureStore from "expo-secure-store";
 import client from "../api/client";
 import { C, errorText } from "../theme";
@@ -17,6 +18,7 @@ export default function RegisterScreen({ navigation }) {
   const [name, setName] = useState("");
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [storeCode, setStoreCode] = useState("");
   const [storeName, setStoreName] = useState("");
   const [error, setError] = useState("");
@@ -98,6 +100,7 @@ export default function RegisterScreen({ navigation }) {
             value={storeCode}
             onChangeText={setStoreCode}
             placeholder="Ask your store owner"
+            placeholderTextColor={C.muted}
             autoCapitalize="characters"
             autoCorrect={false}
           />
@@ -110,6 +113,7 @@ export default function RegisterScreen({ navigation }) {
             value={storeName}
             onChangeText={setStoreName}
             placeholder="Your store's name"
+            placeholderTextColor={C.muted}
           />
         </>
       )}
@@ -127,13 +131,29 @@ export default function RegisterScreen({ navigation }) {
       />
 
       <Text style={styles.label}>Password</Text>
-      <TextInput
-        style={styles.input}
-        value={password}
-        onChangeText={setPassword}
-        secureTextEntry
-        placeholder="At least 6 characters"
-      />
+      <View style={styles.passwordRow}>
+        <TextInput
+          style={styles.passwordInput}
+          value={password}
+          onChangeText={setPassword}
+          secureTextEntry={!showPassword}
+          autoCapitalize="none"
+          autoCorrect={false}
+          placeholder="At least 6 characters"
+          placeholderTextColor={C.muted}
+        />
+        <TouchableOpacity
+          style={styles.eyeBtn}
+          onPress={() => setShowPassword((v) => !v)}
+          accessibilityLabel={showPassword ? "Hide password" : "Show password"}
+        >
+          <Ionicons
+            name={showPassword ? "eye-off-outline" : "eye-outline"}
+            size={22}
+            color={C.muted}
+          />
+        </TouchableOpacity>
+      </View>
 
       {!!error && <Text style={styles.error}>{error}</Text>}
 
@@ -175,7 +195,20 @@ const styles = StyleSheet.create({
     padding: 10,
     marginBottom: 16,
     fontSize: 16,
+    color: C.ink,
+    backgroundColor: "#fff",
   },
+  passwordRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    borderWidth: 1,
+    borderColor: "#999",
+    borderRadius: 6,
+    backgroundColor: "#fff",
+    marginBottom: 16,
+  },
+  passwordInput: { flex: 1, padding: 10, fontSize: 16, color: C.ink },
+  eyeBtn: { padding: 10 },
   error: { color: C.red, textAlign: "center", marginBottom: 12 },
   button: {
     backgroundColor: C.green,
